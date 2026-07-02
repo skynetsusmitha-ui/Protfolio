@@ -1,0 +1,193 @@
+Here's the short version — copy this into a file named `index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P. Susmitha — Portfolio</title>
+<style>
+  :root{
+    --bg1:#050810; --bg2:#0b1a2e;
+    --glow:#4be8b0; --gold:#ffcf7a;
+    --text:#eef3f8; --sub:#9fb0c4;
+    --card:rgba(20,30,48,0.5); --border:rgba(255,255,255,0.1);
+  }
+  body.morning{
+    --bg1:#fdf3e7; --bg2:#ffe2ce;
+    --glow:#2f8f68; --gold:#e88f3f;
+    --text:#2c2420; --sub:#6c5c4f;
+    --card:rgba(255,255,255,0.55); --border:rgba(255,255,255,0.7);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(180deg, var(--bg1), var(--bg2));
+    color:var(--text);
+    transition:0.6s;
+    overflow-x:hidden;
+  }
+  header{
+    position:fixed; top:0; width:100%;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 2rem; z-index:10;
+    backdrop-filter:blur(6px);
+  }
+  header h2{font-size:1.2rem;}
+  #themeBtn{
+    background:var(--card); border:1px solid var(--border);
+    color:var(--text); padding:0.5rem 0.9rem; border-radius:50%;
+    cursor:pointer; font-size:1.1rem;
+  }
+  section{
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center; padding:5rem 1.5rem;
+  }
+  h1{font-size:clamp(2rem,7vw,3.5rem); color:var(--glow); text-shadow:0 0 20px var(--glow);}
+  h3{margin-bottom:0.6rem;}
+  p{color:var(--sub); max-width:600px; line-height:1.7; margin-top:0.5rem;}
+  .card{
+    background:var(--card); border:1px solid var(--border);
+    border-radius:18px; backdrop-filter:blur(12px);
+    padding:2rem; max-width:600px; width:100%;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+    opacity:0; transform:translateY(30px);
+    transition:0.8s;
+  }
+  .card.show{opacity:1; transform:translateY(0);}
+  .bars{width:100%; max-width:500px; margin-top:1rem;}
+  .bar-row{display:flex; align-items:center; gap:1rem; margin-bottom:1rem;}
+  .bar-track{flex:1; height:12px; background:var(--card); border-radius:20px; overflow:hidden;}
+  .bar-fill{height:100%; width:0; background:var(--glow); box-shadow:0 0 10px var(--glow); transition:width 1.4s ease;}
+  .chips{display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center; max-width:600px;}
+  .chip{background:var(--card); border:1px solid var(--border); padding:0.6rem 1.1rem; border-radius:20px;}
+  .medals{display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:center;}
+  .medal{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; width:220px;}
+  .medal span{font-size:2rem; display:block; margin-bottom:0.5rem;}
+  footer{text-align:center; padding:2rem; color:var(--sub); font-size:0.85rem;}
+  canvas{position:fixed; top:0; left:0; z-index:-1;}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <h2>P. Susmitha</h2>
+  <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<section>
+  <h1>P. Susmitha</h1>
+  <p>First Year B.Sc Computer Science Student | Bio Maths Student</p>
+</section>
+
+<section>
+  <div class="card">
+    <h3>About Me</h3>
+    <p>I am Susmitha, a first year B.Sc Computer Science student. I am an enthusiastic learner who is interested in technology, learning new skills, and exploring creative ideas. I am really interested in mathematics and math-related subjects. This portfolio is my first project where AI is used as a learning and creation partner.</p>
+  </div>
+</section>
+
+<section>
+  <h3>Education</h3>
+  <div class="bars">
+    <div class="bar-row"><span>10th</span><div class="bar-track"><div class="bar-fill" data-pct="78"></div></div><span>325</span></div>
+    <div class="bar-row"><span>11th</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span>415</span></div>
+    <div class="bar-row"><span>12th</span><div class="bar-track"><div class="bar-fill" data-pct="98"></div></div><span>406</span></div>
+  </div>
+</section>
+
+<section>
+  <h3>Skills & Interests</h3>
+  <div class="chips">
+    <span class="chip">Technology Learning</span>
+    <span class="chip">Artificial Intelligence</span>
+    <span class="chip">Mathematics</span>
+    <span class="chip">Creative Projects</span>
+    <span class="chip">Programming Learning</span>
+  </div>
+</section>
+
+<section>
+  <h3>Achievements</h3>
+  <div class="medals">
+    <div class="medal"><span>🥇</span>Skynez Medal</div>
+    <div class="medal"><span>🏅</span>Most Promising Developer Medal<br><small>RD National College of Arts & Science</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h3>Inspiration</h3>
+    <p>My inspiration is Elon Musk, because of his creativity, innovation, and future technology ideas.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h3>Project</h3>
+    <p><strong>First AI Assisted Portfolio Website</strong><br>This portfolio is my first project, built using AI as a learning and creation partner.</p>
+  </div>
+</section>
+
+<footer>Crafted with curiosity 🌙🌿 © 2026 P. Susmitha</footer>
+
+<script>
+  // Theme toggle
+  function toggleTheme(){
+    document.body.classList.toggle('morning');
+    document.getElementById('themeBtn').textContent =
+      document.body.classList.contains('morning') ? '☀️' : '🌙';
+  }
+
+  // Reveal cards on scroll
+  document.querySelectorAll('.card').forEach(card=>{
+    new IntersectionObserver(([e])=>{
+      if(e.isIntersecting) card.classList.add('show');
+    },{threshold:0.2}).observe(card);
+  });
+
+  // Animate education bars
+  document.querySelectorAll('.bar-fill').forEach(bar=>{
+    new IntersectionObserver(([e])=>{
+      if(e.isIntersecting) bar.style.width = bar.dataset.pct + '%';
+    },{threshold:0.3}).observe(bar);
+  });
+
+  // Simple falling leaves/particles background
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  window.onresize = ()=>{ canvas.width = innerWidth; canvas.height = innerHeight; };
+
+  let particles = Array.from({length:30}, ()=>({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*3+1,
+    speed: Math.random()*0.6+0.2
+  }));
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "#4be8b0";
+    particles.forEach(p=>{
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+      p.y += p.speed;
+      if(p.y > canvas.height){ p.y = 0; p.x = Math.random()*canvas.width; }
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
+```
+
+Save as `index.html` and open it in your browser.
